@@ -15,6 +15,31 @@ npm install
 npm run dev
 ```
 
+## 환경 변수
+
+API 키나 외부 연동 값이 필요해지면 `.env.local`에만 작성합니다. `.env.local`은 git에 커밋하지 않습니다.
+
+공유 가능한 변수 이름은 `.env.example`에 추가합니다.
+
+```bash
+cp .env.example .env.local
+```
+
+Vite에서 브라우저 코드가 읽는 값은 `VITE_` 접두사를 사용합니다.
+
+## Git 작업 규칙
+
+기능 변경이나 push가 필요한 작업은 `main`에 직접 커밋하지 않고 새 브랜치를 만들어 진행합니다.
+
+예:
+
+```bash
+git switch -c feature/my-change
+git add .
+git commit -m "Describe change"
+git push -u origin feature/my-change
+```
+
 ## 주요 화면
 
 - 온보딩: 차단하고 싶은 앱, 취침 시간, 아침 알림 시간, 해제 난이도, 수면 전환 방식을 설정합니다.
