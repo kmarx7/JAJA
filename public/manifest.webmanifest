@@ -1,0 +1,21 @@
+{
+  "name": "오늘은자자",
+  "short_name": "오늘은자자",
+  "description": "밤에는 내려놓고, 아침에는 다시 기억하게 해주는 수면 전환 웹앱",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070816",
+  "theme_color": "#070816",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["productivity", "health", "lifestyle"],
+  "lang": "ko-KR"
+}
