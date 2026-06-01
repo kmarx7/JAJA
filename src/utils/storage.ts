@@ -1,5 +1,5 @@
-import { DEFAULT_APP_STATE, DEFAULT_SETTINGS, STORAGE_KEYS } from "../constants";
-import type { AppState, NightJournal, ReminderStatus, UserSettings } from "../types";
+import { DEFAULT_APP_STATE, DEFAULT_MONETIZATION_STATE, DEFAULT_SETTINGS, STORAGE_KEYS } from "../constants";
+import type { AppState, MonetizationState, NightJournal, ReminderStatus, UserSettings } from "../types";
 
 const canUseStorage = () => typeof window !== "undefined" && Boolean(window.localStorage);
 
@@ -94,6 +94,14 @@ export function getAppState(): AppState {
 
 export function saveAppState(appState: AppState) {
   writeJson(STORAGE_KEYS.appState, appState);
+}
+
+export function getMonetizationState(): MonetizationState {
+  return readJson<MonetizationState>(STORAGE_KEYS.monetization, DEFAULT_MONETIZATION_STATE);
+}
+
+export function saveMonetizationState(state: MonetizationState) {
+  writeJson(STORAGE_KEYS.monetization, state);
 }
 
 export function resetAllData() {

@@ -1,20 +1,28 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { DEFAULT_APP_STATE, DEFAULT_SETTINGS } from "./constants";
-import type { AppState, NightJournal, ScreenName, UserSettings } from "./types";
+import type { AppState, MonetizationState, NightJournal, ScreenName, UserSettings } from "./types";
 import { AppLayout } from "./components/AppLayout";
+import { HistoryScreen } from "./screens/HistoryScreen";
 import { HomeScreen } from "./screens/HomeScreen";
 import { MockBlockScreen } from "./screens/MockBlockScreen";
 import { MorningReport } from "./screens/MorningReport";
 import { OnboardingScreen } from "./screens/OnboardingScreen";
+import { PremiumScreen } from "./screens/PremiumScreen";
+import { PricingScreen } from "./screens/PricingScreen";
+import { PromiseScreen } from "./screens/PromiseScreen";
 import { SettingsScreen } from "./screens/SettingsScreen";
 import { ShutdownRoutine } from "./screens/ShutdownRoutine";
 import { SleepTransition } from "./screens/SleepTransition";
+import { StudyModeScreen } from "./screens/StudyModeScreen";
 import {
   getAppState,
   getLatestJournal,
+  getMonetizationState,
+  getNightJournals,
   getUserSettings,
   resetAllData,
   saveAppState,
+  saveMonetizationState,
   saveUserSettings,
 } from "./utils/storage";
 import { isSleepWindow } from "./utils/time";
@@ -23,9 +31,12 @@ export default function App() {
   const [settings, setSettings] = useState<UserSettings>(() => getUserSettings());
   const [appState, setAppState] = useState<AppState>(() => getAppState());
   const [latestJournal, setLatestJournal] = useState<NightJournal | null>(() => getLatestJournal());
+  const [journals, setJournals] = useState<NightJournal[]>(() => getNightJournals());
+  const [monetizationState, setMonetizationState] = useState<MonetizationState>(() => getMonetizationState());
 
   const refreshJournal = useCallback(() => {
     setLatestJournal(getLatestJournal());
+    setJournals(getNightJournals());
   }, []);
 
   const persistAppState = useCallback((next: AppState) => {
@@ -43,6 +54,11 @@ export default function App() {
   const changeSettings = (next: UserSettings) => {
     setSettings(next);
     saveUserSettings(next);
+  };
+
+  const changeMonetizationState = (next: MonetizationState) => {
+    setMonetizationState(next);
+    saveMonetizationState(next);
   };
 
   useEffect(() => {
@@ -82,6 +98,8 @@ export default function App() {
     resetAllData();
     setSettings(DEFAULT_SETTINGS);
     setLatestJournal(null);
+    setJournals([]);
+    setMonetizationState(getMonetizationState());
     persistAppState(DEFAULT_APP_STATE);
   };
 
@@ -92,6 +110,8 @@ export default function App() {
           settings={settings}
           sleepModeActive={appState.sleepModeActive}
           latestJournal={latestJournal}
+          journals={journals}
+          monetizationState={monetizationState}
           onNavigate={navigate}
         />
       )}
@@ -99,6 +119,7 @@ export default function App() {
         <ShutdownRoutine
           onComplete={(journal) => {
             setLatestJournal(journal);
+            setJournals(getNightJournals());
             persistAppState({ ...appState, sleepModeActive: true, currentScreen: "transition" });
           }}
         />
@@ -119,6 +140,23 @@ export default function App() {
       )}
       {screen === "morning" && <MorningReport onChanged={refreshJournal} />}
       {screen === "settings" && <SettingsScreen settings={settings} onChange={changeSettings} onReset={reset} />}
+      {screen === "history" && <HistoryScreen journals={journals} />}
+      {screen === "study" && (
+        <StudyModeScreen
+          state={monetizationState}
+          onChange={changeMonetizationState}
+          onPricing={() => navigate("pricing")}
+        />
+      )}
+      {screen === "promise" && (
+        <PromiseScreen
+          state={monetizationState}
+          onChange={changeMonetizationState}
+          onPricing={() => navigate("pricing")}
+        />
+      )}
+      {screen === "pricing" && <PricingScreen state={monetizationState} onChange={changeMonetizationState} />}
+      {screen === "premium" && <PremiumScreen state={monetizationState} onNavigate={navigate} />}
     </AppLayout>
   );
 }

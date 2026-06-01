@@ -7,7 +7,12 @@ export type ScreenName =
   | "transition"
   | "block"
   | "morning"
-  | "settings";
+  | "settings"
+  | "history"
+  | "study"
+  | "promise"
+  | "pricing"
+  | "premium";
 
 export type UserSettings = {
   bedtime: string;
@@ -43,4 +48,16 @@ export type AppState = {
   currentScreen: ScreenName;
   sleepModeActive: boolean;
   onboardingCompleted: boolean;
+};
+
+export type MonetizationState = {
+  premiumInterestRegistered: boolean;
+  premiumInterestEmail: string;
+  selectedPlan: "monthly" | "yearly" | "exam";
+  examModeEnabled: boolean;
+  examName: string;
+  examUntil: string;
+  promiseEnabled: boolean;
+  promisePartnerName: string;
+  promiseType: "friend" | "couple" | "study";
 };

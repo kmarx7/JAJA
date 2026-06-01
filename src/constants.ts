@@ -1,9 +1,10 @@
-import type { AppState, ReleaseMode, SleepRoutine, UserSettings } from "./types";
+import type { AppState, MonetizationState, ReleaseMode, SleepRoutine, UserSettings } from "./types";
 
 export const STORAGE_KEYS = {
   settings: "ojaja_user_settings",
   journals: "ojaja_night_journals",
   appState: "ojaja_app_state",
+  monetization: "ojaja_monetization_state",
 } as const;
 
 export const DEFAULT_SETTINGS: UserSettings = {
@@ -20,6 +21,18 @@ export const DEFAULT_APP_STATE: AppState = {
   currentScreen: "home",
   sleepModeActive: false,
   onboardingCompleted: false,
+};
+
+export const DEFAULT_MONETIZATION_STATE: MonetizationState = {
+  premiumInterestRegistered: false,
+  premiumInterestEmail: "",
+  selectedPlan: "monthly",
+  examModeEnabled: false,
+  examName: "",
+  examUntil: "",
+  promiseEnabled: false,
+  promisePartnerName: "",
+  promiseType: "study",
 };
 
 export const BLOCKABLE_APPS = [
